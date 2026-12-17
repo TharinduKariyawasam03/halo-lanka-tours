@@ -1,5 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight, MessageCircle } from 'lucide-react';
+import {
+  Menu,
+  X,
+  ArrowUpRight,
+  MessageCircle,
+  Home,
+  MapPin,
+  Compass,
+  BookOpen,
+  BriefcaseBusiness,
+  Star,
+  Info,
+  Phone
+} from 'lucide-react';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -14,13 +27,14 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { label: 'Home', href: '#' },
-    { label: 'Destinations', href: '#destinations' },
-    { label: 'Experiences', href: '#experiences' },
-    { label: 'Travel Advice', href: '#travel-advice' },
-    { label: 'Reviews', href: '#reviews' },
-    { label: 'About', href: '#about' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Home', href: '#', icon: Home },
+    { label: 'Destinations', href: '#destinations', icon: MapPin },
+    { label: 'Experiences', href: '#experiences', icon: Compass },
+    { label: 'Travel Guide', href: '#travel-advice', icon: BookOpen },
+    { label: 'Tour Packages', href: '#packages', icon: BriefcaseBusiness },
+    { label: 'Reviews', href: '#reviews', icon: Star },
+    { label: 'About Us', href: '#about', icon: Info },
+    { label: 'Contact', href: '#contact', icon: Phone },
   ];
 
   const handleNavClick = (e, href) => {
@@ -73,21 +87,27 @@ export default function Navbar() {
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8" aria-label="Main Navigation">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
-                className="text-sm font-medium text-charcoal-700 hover:text-sand-600 transition-colors duration-200 focus:outline-none focus:text-sand-600 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-sand-400 hover:after:w-full after:transition-all after:duration-200"
-              >
-                {link.label}
-              </a>
-            ))}
+          <nav className="hidden md:flex items-center gap-5 xl:gap-6" aria-label="Main Navigation">
+            {navLinks.map((link) => {
+              const Icon = link.icon;
+
+              return (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  onClick={(e) => handleNavClick(e, link.href)}
+                  title={link.label}
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-charcoal-700 hover:text-sand-600 transition-colors duration-200 focus:outline-none focus:text-sand-600 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-sand-400 hover:after:w-full after:transition-all after:duration-200"
+                >
+                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span className="hidden xl:inline">{link.label}</span>
+                </a>
+              );
+            })}
           </nav>
 
           {/* Desktop Primary CTA */}
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden xl:flex items-center gap-4">
             <a
               href={whatsappUrl}
               target="_blank"
@@ -121,30 +141,46 @@ export default function Navbar() {
 
       {/* Mobile Menu Drawer */}
       <div
-        className={`md:hidden fixed inset-x-0 top-[65px] bg-[#FAF7F0] border-b border-sand-200 shadow-card transition-all duration-300 ease-in-out origin-top ${
+        className={`md:hidden fixed inset-x-0 top-[65px] bg-charcoal-900 border-b border-white/10 shadow-elevated transition-all duration-300 ease-in-out origin-top ${
           mobileMenuOpen ? 'opacity-100 scale-y-100 pointer-events-auto' : 'opacity-0 scale-y-95 pointer-events-none'
         }`}
       >
-        <div className="px-6 py-6 space-y-4 max-h-[calc(100vh-80px)] overflow-y-auto">
-          {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              onClick={(e) => handleNavClick(e, link.href)}
-              className="block py-2 text-base font-medium text-charcoal-700 hover:text-sand-600 border-b border-sand-100 transition-colors"
-            >
-              {link.label}
-            </a>
-          ))}
-          <div className="pt-4">
+        <div className="px-5 py-6 max-h-[calc(100vh-80px)] overflow-y-auto">
+          <div className="mb-5 flex items-center justify-between">
+            <p className="text-xl font-bold text-sand-300">HALO LANKA TOURS</p>
+            <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-400">
+              Recommended
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {navLinks.map((link) => {
+              const Icon = link.icon;
+
+              return (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  onClick={(e) => handleNavClick(e, link.href)}
+                  className="flex min-h-24 flex-col items-center justify-center rounded-2xl px-2 py-3 text-center text-white transition hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-sand-400"
+                >
+                  <Icon className="mb-2 h-6 w-6 text-sand-200" aria-hidden="true" />
+                  <span className="text-xs font-semibold sm:text-sm">{link.label}</span>
+                </a>
+              );
+            })}
+          </div>
+
+          <div className="pt-5">
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-sand-400 hover:bg-sand-500 text-charcoal-800 font-medium text-base shadow-sm transition-all"
+              className="flex items-center justify-center gap-2 w-full px-5 py-4 rounded-full bg-sand-300 hover:bg-sand-400 text-charcoal-900 font-semibold text-base shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-sand-200 focus:ring-offset-2 focus:ring-offset-charcoal-900"
             >
               <MessageCircle className="w-5 h-5" aria-hidden="true" />
-              <span>Plan Your Trip on WhatsApp</span>
+              <span>Plan Your Trip</span>
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </a>
           </div>
         </div>

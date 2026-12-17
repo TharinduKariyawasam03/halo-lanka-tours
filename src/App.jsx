@@ -35,7 +35,7 @@ function App() {
         {/* 5. Travel Advice ("Need Help Planning Your Sri Lankan Journey?") */}
         <TravelAdvice />
 
-        {/* 6. Travel Inspiration / Itineraries ("Start With an Idea") */}
+        {/* 6. Tour Packages ("Choose Your Sri Lanka Package") */}
         <Itineraries />
 
         {/* 7. Client Reviews & Opinions */}
