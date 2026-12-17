@@ -1,156 +1,181 @@
-import React from 'react';
-import { MessageCircle, Compass, Sparkles, MapPin, ShieldCheck } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import {
+  ArrowRight,
+  Compass,
+  MessageCircle,
+  Sparkles,
+} from 'lucide-react';
+
+const slides = [
+  {
+    src: '/images/nine-bridge.webp',
+    alt: 'Nine Arch Bridge in the misty tea highlands of Ella',
+  },
+  {
+    src: '/images/Sigiriya.jpg',
+    alt: 'The ancient rock fortress at Sigiriya',
+  },
+  {
+    src: '/images/Yala.jpg',
+    alt: 'Wildlife landscape at Yala National Park',
+  },
+  {
+    src: '/images/Bentota.jpg',
+    alt: 'Golden beach at Bentota',
+  },
+];
 
 export default function Hero() {
-  const whatsappUrl = "https://wa.me/94779036129?text=Hello%20HALO%20LANKA%20TOURS%2C%20I%20would%20like%20to%20plan%20my%20Sri%20Lankan%20journey.";
+  const [activeSlide, setActiveSlide] = useState(0);
+  const whatsappUrl =
+    'https://wa.me/94779036129?text=Hello%20HALO%20LANKA%20TOURS%2C%20I%20would%20like%20to%20plan%20my%20Sri%20Lankan%20journey.';
 
-  const handleExploreClick = (e) => {
-    e.preventDefault();
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % slides.length);
+    }, 6500);
+
+    return () => window.clearInterval(interval);
+  }, []);
+
+  const handleExploreClick = (event) => {
+    event.preventDefault();
     const target = document.querySelector('#destinations');
     if (target) {
       const navHeight = 80;
       const elementPosition = target.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - navHeight;
       window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
+        top: elementPosition + window.pageYOffset - navHeight,
+        behavior: 'smooth',
       });
     }
   };
 
-  return (
-    <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden bg-ivory-100">
-      {/* Background subtle ambient warmth */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-sand-200/40 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-sky-200/40 rounded-full blur-3xl pointer-events-none -ml-20 -mb-20"></div>
+  const visibleCards = [0, 1, 2].map(
+    (offset) => slides[(activeSlide + offset) % slides.length]
+  );
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
-          {/* Hero Content Column */}
-          <div className="lg:col-span-7 space-y-8 text-left">
-            {/* Subtle Brand Tagline Badge */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/80 border border-sand-300/80 shadow-xs backdrop-blur-sm">
-              <Sparkles className="w-4 h-4 text-sand-600" aria-hidden="true" />
-              <span className="text-xs sm:text-sm font-medium tracking-wide text-charcoal-700 uppercase">
-                Your Journey. Our Guidance.
+  return (
+    <section className="relative bg-ivory-100 px-3 pb-10 pt-24 sm:px-5 sm:pb-14 sm:pt-28 lg:px-8">
+      <div className="mx-auto max-w-[1440px]">
+        <div className="relative min-h-[calc(100svh-7.5rem)] overflow-hidden rounded-[1.75rem] bg-charcoal-900 shadow-elevated sm:min-h-[calc(100svh-8.5rem)] sm:rounded-[2rem]">
+          {slides.map((slide, index) => (
+            <img
+              key={slide.src}
+              src={slide.src}
+              alt={index === activeSlide ? slide.alt : ''}
+              aria-hidden={index !== activeSlide}
+              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-out ${
+                index === activeSlide ? 'opacity-100' : 'opacity-0'
+              }`}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              fetchPriority={index === 0 ? 'high' : 'auto'}
+            />
+          ))}
+
+          <div className="absolute inset-0 bg-gradient-to-b from-charcoal-900/35 via-charcoal-900/20 to-charcoal-900/80" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_35%,rgba(255,255,255,0.12),transparent_32%)]" />
+
+          <div className="relative z-10 flex min-h-[calc(100svh-7.5rem)] flex-col p-5 text-white sm:min-h-[calc(100svh-8.5rem)] sm:p-8 lg:p-10 xl:p-12">
+            <div className="flex items-center justify-between gap-4">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-charcoal-900/20 px-3 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.18em] backdrop-blur-md sm:px-4 sm:text-xs">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Your Journey. Our Guidance.</span>
+              </div>
+              <span className="hidden text-xs font-medium uppercase tracking-[0.24em] text-white/70 sm:block">
+                Discover Sri Lanka
               </span>
             </div>
 
-            {/* Main Headline */}
-            <div className="space-y-4">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-charcoal-800 tracking-tight leading-[1.15]">
-                Discover the Beauty of{' '}
-                <span className="relative inline-block text-charcoal-800">
-                  Sri Lanka
-                  <svg
-                    className="absolute -bottom-2 left-0 w-full text-sand-400 opacity-60"
-                    viewBox="0 0 260 12"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M2 9.5C65 2 195 2 258 9.5"
-                      stroke="currentColor"
-                      strokeWidth="3.5"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>
+            <div className="mt-8 flex items-start justify-between gap-6 lg:mt-10">
+              <h1 className="text-[clamp(3.25rem,9vw,8.75rem)] font-light leading-[0.82] tracking-[-0.065em] text-white drop-shadow-sm">
+                Sri Lanka
               </h1>
-
-              {/* Subheading */}
-              <p className="text-lg sm:text-xl text-charcoal-500 font-normal leading-relaxed max-w-2xl">
-                Explore breathtaking destinations, unforgettable experiences and authentic Sri Lankan journeys with <span className="font-semibold text-charcoal-700">HALO LANKA TOURS</span>.
-              </p>
-            </div>
-
-            {/* Primary & Secondary Call to Actions */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-sand-400 hover:bg-sand-500 text-charcoal-900 font-semibold text-base shadow-card hover:shadow-elevated transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-sand-500 focus:ring-offset-2"
+              <span
+                aria-hidden="true"
+                className="hidden text-[clamp(5rem,12vw,11rem)] font-light leading-none tracking-[-0.08em] text-white/20 xl:block"
               >
-                <MessageCircle className="w-5 h-5 text-charcoal-900" aria-hidden="true" />
-                <span>Plan Your Trip</span>
-              </a>
+                2027
+              </span>
+            </div>
 
-              <a
-                href="#destinations"
-                onClick={handleExploreClick}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-white hover:bg-sand-50 border border-sand-300 text-charcoal-700 font-medium text-base transition-all duration-200 hover:border-sand-400 hover:text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-sand-400 focus:ring-offset-2 shadow-xs"
+            <div className="mt-auto grid items-end gap-8 pt-14 lg:grid-cols-[minmax(17rem,0.8fr)_minmax(32rem,1.8fr)] lg:gap-12">
+              <div className="max-w-md">
+                <p className="text-lg font-medium leading-snug text-white sm:text-xl">
+                  Discover the Beauty of Sri Lanka
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-white/75 sm:text-base">
+                  Explore breathtaking destinations, unforgettable experiences and
+                  authentic Sri Lankan journeys with HALO LANKA TOURS.
+                </p>
+                <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-charcoal-900 transition-transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-charcoal-900"
+                  >
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    Plan Your Trip
+                  </a>
+                  <a
+                    href="#destinations"
+                    onClick={handleExploreClick}
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-white/35 bg-charcoal-900/15 px-5 py-3 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/15 focus:outline-none focus:ring-2 focus:ring-white"
+                  >
+                    <Compass className="h-4 w-4" aria-hidden="true" />
+                    Explore Sri Lanka
+                  </a>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
+                {visibleCards.map((card, index) => (
+                  <div
+                    key={`${card.src}-${index}`}
+                    className={`relative overflow-hidden rounded-[1.25rem] border border-white/25 bg-white/10 shadow-2xl backdrop-blur-sm sm:rounded-[1.75rem] ${
+                      index === 0
+                        ? 'h-36 sm:h-48 lg:h-56'
+                        : 'h-28 sm:h-40 lg:h-48'
+                    } ${index === 2 ? 'hidden sm:block' : ''}`}
+                  >
+                    <img
+                      src={card.src}
+                      alt={card.alt}
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/55 via-transparent to-transparent" />
+                    <span className="absolute bottom-3 left-3 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-white/80 sm:bottom-4 sm:left-4 sm:text-xs">
+                      {index === 0 ? 'Featured' : `Explore ${index + 1}`}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-8 flex items-end justify-between border-t border-white/25 pt-5">
+              <div className="flex items-baseline gap-1">
+                <span className="text-3xl font-light sm:text-4xl">
+                  {String(activeSlide + 1).padStart(2, '0')}
+                </span>
+                <span className="text-xs text-white/55">
+                  /{String(slides.length).padStart(2, '0')}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveSlide((current) => (current + 1) % slides.length)
+                }
+                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-white/80 transition-colors hover:text-white focus:outline-none focus:ring-2 focus:ring-white"
+                aria-label="Show next Sri Lankan destination"
               >
-                <Compass className="w-5 h-5 text-sand-600" aria-hidden="true" />
-                <span>Explore Sri Lanka</span>
-              </a>
-            </div>
-
-            {/* Quiet trust markers */}
-            <div className="pt-6 border-t border-sand-200/60 grid grid-cols-3 gap-4 max-w-xl">
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-sage-500 shrink-0" aria-hidden="true" />
-                <span className="text-xs sm:text-sm font-medium text-charcoal-500">Local Expertise</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-sage-500 shrink-0" aria-hidden="true" />
-                <span className="text-xs sm:text-sm font-medium text-charcoal-500">Tailored Routes</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <MessageCircle className="w-4 h-4 text-sage-500 shrink-0" aria-hidden="true" />
-                <span className="text-xs sm:text-sm font-medium text-charcoal-500">Direct WhatsApp</span>
-              </div>
-            </div>
-
-          </div>
-
-          {/* Hero Image Showcase Column */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative mx-auto max-w-md lg:max-w-none">
-              
-              {/* Main Scenic Sri Lankan Photography */}
-              <div className="relative rounded-3xl overflow-hidden shadow-card border-4 border-white/80 bg-white">
-                <img
-                  src="/images/nine-bridge.webp"
-                  alt="Scenic Nine Arch Bridge in misty tea highlands of Ella, Sri Lanka"
-                  className="w-full h-[430px] sm:h-[480px] object-cover transition-transform duration-700 hover:scale-105"
-                  loading="eager"
-                  fetchPriority="high"
-                />
-                
-                {/* Soft warm gradient edge at bottom for serene contrast */}
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/60 via-transparent to-transparent pointer-events-none"></div>
-
-                {/* Subtitle tag inside card */}
-                <div className="absolute bottom-6 left-6 right-6 text-white text-left">
-                  <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-sand-400/90 text-charcoal-900 mb-2">
-                    Central Highlands
-                  </span>
-                  <h3 className="text-xl font-bold tracking-tight text-white drop-shadow-sm">
-                    Nine Arch Bridge, Ella
-                  </h3>
-                  <p className="text-xs text-white/90 mt-1 font-light">
-                    Misty morning over lush tea hills and colonial arches.
-                  </p>
-                </div>
-              </div>
-
-              {/* Floating aesthetic card */}
-              <div className="hidden sm:flex items-center gap-3.5 absolute -bottom-6 -left-6 bg-white/95 backdrop-blur-md px-5 py-3.5 rounded-2xl shadow-card border border-sand-200/80">
-                <div className="w-10 h-10 rounded-full bg-sky-100 flex items-center justify-center text-charcoal-700">
-                  <Compass className="w-5 h-5 text-charcoal-700" aria-hidden="true" />
-                </div>
-                <div className="text-left">
-                  <p className="text-xs font-medium text-charcoal-400">Island Journeys</p>
-                  <p className="text-sm font-bold text-charcoal-800">Coast to Mountain Peaks</p>
-                </div>
-              </div>
-
+                Next view
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
             </div>
           </div>
-
         </div>
       </div>
     </section>
