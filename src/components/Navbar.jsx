@@ -79,10 +79,10 @@ export default function Navbar() {
           >
             <img
               src="/logo.jpeg"
-              alt="HALO LANKA TOURS official logo"
-              className="h-11 w-auto object-contain rounded-md shadow-xs transition-transform duration-200 group-hover:scale-[1.02]"
+              alt="HALO LANKA TOURS logo"
+              className="h-16 w-auto rounded-md object-contain shadow-sm ring-1 ring-sand-200/70 transition-transform duration-200 group-hover:scale-[1.02]"
               width="150"
-              height="44"
+              height="102"
             />
           </a>
 
@@ -100,7 +100,9 @@ export default function Navbar() {
                   className="inline-flex items-center gap-1.5 text-sm font-medium text-charcoal-700 hover:text-sand-600 transition-colors duration-200 focus:outline-none focus:text-sand-600 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-sand-400 hover:after:w-full after:transition-all after:duration-200"
                 >
                   <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span className="hidden xl:inline">{link.label}</span>
+                  <span className={link.label === 'Tour Packages' ? 'inline' : 'hidden xl:inline'}>
+                    {link.label}
+                  </span>
                 </a>
               );
             })}

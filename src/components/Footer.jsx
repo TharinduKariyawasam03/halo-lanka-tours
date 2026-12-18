@@ -31,6 +31,7 @@ export default function Footer() {
     { label: 'Destinations', href: '#destinations' },
     { label: 'Experiences', href: '#experiences' },
     { label: 'Travel Advice', href: '#travel-advice' },
+    { label: 'Tour Packages', href: '#packages' },
     { label: 'Reviews', href: '#reviews' },
     { label: 'About', href: '#about' },
     { label: 'Contact', href: '#contact' },
@@ -53,9 +54,9 @@ export default function Footer() {
               <img
                 src="/logo.jpeg"
                 alt="HALO LANKA TOURS logo"
-                className="h-12 w-auto object-contain rounded-md"
-                width="160"
-                height="48"
+                className="h-auto w-64 max-w-full rounded-lg object-contain shadow-sm ring-1 ring-sand-200/70"
+                width="256"
+                height="173"
               />
             </a>
             <p className="text-sm sm:text-base text-charcoal-500 font-medium">
