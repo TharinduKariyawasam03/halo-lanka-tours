@@ -78,7 +78,7 @@ export default function TravelAdvice() {
         </div>
 
         {/* Primary Advice Call to Action Card */}
-        <div className="max-w-3xl mx-auto bg-gradient-to-r from-sand-100 via-white to-sand-100 border border-sand-300 rounded-3xl p-8 sm:p-10 shadow-card text-center">
+        <div className="travel-advice-cta max-w-3xl mx-auto bg-gradient-to-r from-sand-100 via-white to-sand-100 border border-sand-300 rounded-3xl p-8 sm:p-10 shadow-card text-center">
           <h3 className="text-2xl font-bold text-charcoal-800 mb-3">
             Have a Specific Question in Mind?
           </h3>
@@ -90,7 +90,7 @@ export default function TravelAdvice() {
             href={mainAdviceWhatsAppUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-sand-400 hover:bg-sand-500 text-charcoal-900 font-semibold text-base shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-sand-500 focus:ring-offset-2"
+            className="travel-advice-cta-button inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-sand-400 hover:bg-sand-500 text-charcoal-900 font-semibold text-base shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-sand-500 focus:ring-offset-2"
           >
             <MessageCircle className="w-5 h-5 text-charcoal-900" aria-hidden="true" />
             <span>Ask Us on WhatsApp</span>

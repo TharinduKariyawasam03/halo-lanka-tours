@@ -11,10 +11,12 @@ import {
   BriefcaseBusiness,
   Star,
   Info,
-  Phone
+  Phone,
+  Moon,
+  Sun
 } from 'lucide-react';
 
-export default function Navbar() {
+export default function Navbar({ isDarkMode, onToggleTheme }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -65,10 +67,10 @@ export default function Navbar() {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
           ? 'glass-nav shadow-soft py-3 border-b border-sand-200/50'
-          : 'bg-[#FAF7F0]/90 backdrop-blur-sm py-4 border-b border-transparent'
+          : 'bg-ivory-100/90 backdrop-blur-sm py-4 border-b border-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Brand Logo */}
           <a
@@ -87,7 +89,7 @@ export default function Navbar() {
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-5 xl:gap-6" aria-label="Main Navigation">
+          <nav className="hidden md:flex items-center gap-3 xl:gap-4" aria-label="Main Navigation">
             {navLinks.map((link) => {
               const Icon = link.icon;
 
@@ -97,7 +99,7 @@ export default function Navbar() {
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
                   title={link.label}
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-charcoal-700 hover:text-sand-600 transition-colors duration-200 focus:outline-none focus:text-sand-600 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-sand-400 hover:after:w-full after:transition-all after:duration-200"
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium text-charcoal-700 hover:text-sand-600 transition-colors duration-200 focus:outline-none focus:text-sand-600 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-sand-400 hover:after:w-full after:transition-all after:duration-200"
                 >
                   <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span className={link.label === 'Tour Packages' ? 'inline' : 'hidden xl:inline'}>
@@ -107,6 +109,26 @@ export default function Navbar() {
               );
             })}
           </nav>
+
+          <div className="hidden md:flex items-center gap-3">
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              className="theme-toggle"
+              role="switch"
+              aria-checked={isDarkMode}
+              aria-label={`Switch to ${isDarkMode ? 'light' : 'dark'} mode`}
+              title={`Switch to ${isDarkMode ? 'light' : 'dark'} mode`}
+            >
+              <span className="theme-toggle-thumb">
+                {isDarkMode ? (
+                  <Moon className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <Sun className="h-4 w-4" aria-hidden="true" />
+                )}
+              </span>
+            </button>
+          </div>
 
           {/* Desktop Primary CTA */}
           <div className="hidden xl:flex items-center gap-4">
@@ -123,7 +145,24 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center">
+          <div className="md:hidden flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              className="theme-toggle"
+              role="switch"
+              aria-checked={isDarkMode}
+              aria-label={`Switch to ${isDarkMode ? 'light' : 'dark'} mode`}
+              title={`Switch to ${isDarkMode ? 'light' : 'dark'} mode`}
+            >
+              <span className="theme-toggle-thumb">
+                {isDarkMode ? (
+                  <Moon className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <Sun className="h-4 w-4" aria-hidden="true" />
+                )}
+              </span>
+            </button>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

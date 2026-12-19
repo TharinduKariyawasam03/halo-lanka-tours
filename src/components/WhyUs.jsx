@@ -26,7 +26,7 @@ export default function WhyUs() {
   ];
 
   return (
-    <section className="py-20 bg-[#FAF7F0] border-y border-sand-200/50">
+    <section className="py-20 bg-ivory-100 border-y border-sand-200/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}

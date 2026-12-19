@@ -31,7 +31,7 @@ export default function AboutSection() {
   ];
 
   return (
-    <section id="about" className="py-24 bg-[#FAF7F0] border-t border-sand-200/50 relative">
+    <section id="about" className="py-24 bg-ivory-100 border-t border-sand-200/50 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">

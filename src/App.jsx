@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import WhyUs from './components/WhyUs';
@@ -13,10 +13,24 @@ import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
 
 function App() {
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    const savedTheme = window.localStorage.getItem('themePreference');
+    return savedTheme === 'dark';
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDarkMode);
+    document.documentElement.style.colorScheme = isDarkMode ? 'dark' : 'light';
+    window.localStorage.setItem('themePreference', isDarkMode ? 'dark' : 'light');
+  }, [isDarkMode]);
+
   return (
     <div className="min-h-screen bg-ivory-100 flex flex-col selection:bg-sand-300 selection:text-charcoal-900">
       {/* Sticky Navigation Header */}
-      <Navbar />
+      <Navbar
+        isDarkMode={isDarkMode}
+        onToggleTheme={() => setIsDarkMode((currentMode) => !currentMode)}
+      />
 
       {/* Main Content Sections */}
       <main className="flex-grow">

@@ -8,43 +8,43 @@ export default {
     extend: {
       colors: {
         sand: {
-          50: '#FDFBF8',
-          100: '#F8F3EC',
-          200: '#EEDFCF',
-          300: '#E3CBAD',
-          400: '#D5B898', // Primary brand
-          500: '#C4A480',
-          600: '#A68460',
-          700: '#826445',
-          800: '#5E4730',
-          900: '#3D2D1E',
+          50: 'rgb(var(--sand-50) / <alpha-value>)',
+          100: 'rgb(var(--sand-100) / <alpha-value>)',
+          200: 'rgb(var(--sand-200) / <alpha-value>)',
+          300: 'rgb(var(--sand-300) / <alpha-value>)',
+          400: 'rgb(var(--sand-400) / <alpha-value>)',
+          500: 'rgb(var(--sand-500) / <alpha-value>)',
+          600: 'rgb(var(--sand-600) / <alpha-value>)',
+          700: 'rgb(var(--sand-700) / <alpha-value>)',
+          800: 'rgb(var(--sand-800) / <alpha-value>)',
+          900: 'rgb(var(--sand-900) / <alpha-value>)',
         },
         ivory: {
-          50: '#FFFFFF',
-          100: '#FAF7F0', // Main soft background
-          200: '#F4EFE6',
-          300: '#E8DFD0',
+          50: 'rgb(var(--ivory-50) / <alpha-value>)',
+          100: 'rgb(var(--ivory-100) / <alpha-value>)',
+          200: 'rgb(var(--ivory-200) / <alpha-value>)',
+          300: 'rgb(var(--ivory-300) / <alpha-value>)',
         },
         sky: {
-          50: '#F5FAFA',
-          100: '#E8F4F5', // Secondary light background
-          200: '#D3ECEE',
-          300: '#B0DCE0',
+          50: 'rgb(var(--sky-50) / <alpha-value>)',
+          100: 'rgb(var(--sky-100) / <alpha-value>)',
+          200: 'rgb(var(--sky-200) / <alpha-value>)',
+          300: 'rgb(var(--sky-300) / <alpha-value>)',
         },
         charcoal: {
-          400: '#667579', // Muted text
-          500: '#47565B',
-          600: '#344347',
-          700: '#26363B', // Primary deep text
-          800: '#1A272B',
-          900: '#111B1E',
+          400: 'rgb(var(--charcoal-400) / <alpha-value>)',
+          500: 'rgb(var(--charcoal-500) / <alpha-value>)',
+          600: 'rgb(var(--charcoal-600) / <alpha-value>)',
+          700: 'rgb(var(--charcoal-700) / <alpha-value>)',
+          800: 'rgb(var(--charcoal-800) / <alpha-value>)',
+          900: 'rgb(var(--charcoal-900) / <alpha-value>)',
         },
         sage: {
-          100: '#E5ECE7',
-          200: '#CAD8CD',
-          400: '#879A8C', // Subtle natural accent
-          500: '#6F8474',
-          600: '#546658',
+          100: 'rgb(var(--sage-100) / <alpha-value>)',
+          200: 'rgb(var(--sage-200) / <alpha-value>)',
+          400: 'rgb(var(--sage-400) / <alpha-value>)',
+          500: 'rgb(var(--sage-500) / <alpha-value>)',
+          600: 'rgb(var(--sage-600) / <alpha-value>)',
         },
       },
       fontFamily: {

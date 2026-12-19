@@ -33,7 +33,7 @@ export default function ContactSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main CTA Box */}
-        <div className="bg-[#FAF7F0] border border-sand-300/80 rounded-3xl p-8 sm:p-12 lg:p-16 shadow-card max-w-5xl mx-auto text-left relative overflow-hidden">
+        <div className="bg-ivory-100 border border-sand-300/80 rounded-3xl p-8 sm:p-12 lg:p-16 shadow-card max-w-5xl mx-auto text-left relative overflow-hidden">
           
           {/* Subtle decorative glow */}
           <div className="absolute top-0 right-0 w-80 h-80 bg-sand-200/50 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>

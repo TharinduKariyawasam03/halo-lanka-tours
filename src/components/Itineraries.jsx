@@ -162,7 +162,7 @@ export default function Itineraries() {
         </div>
 
         {/* Customised Tour CTA */}
-        <div className="mb-12 overflow-hidden rounded-3xl border border-sand-300 bg-[#FAF7F0] p-7 sm:p-10">
+        <div className="mb-12 overflow-hidden rounded-3xl border border-sand-300 bg-ivory-100 p-7 sm:p-10">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-wider text-sage-600">
               Personalised travel planning
