@@ -1,4 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import WhyUs from './components/WhyUs';
@@ -11,8 +13,10 @@ import AboutSection from './components/AboutSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
+import MobileBottomNav from './components/MobileBottomNav';
 
 function App() {
+  const mainRef = useRef(null);
   const [isDarkMode, setIsDarkMode] = useState(() => {
     const savedTheme = window.localStorage.getItem('themePreference');
     return savedTheme === 'dark';
@@ -24,8 +28,46 @@ function App() {
     window.localStorage.setItem('themePreference', isDarkMode ? 'dark' : 'light');
   }, [isDarkMode]);
 
+  useEffect(() => {
+    if (
+      !mainRef.current ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return undefined;
+    }
+
+    gsap.registerPlugin(ScrollTrigger);
+    const context = gsap.context(() => {
+      const sections = gsap
+        .utils
+        .toArray('section', mainRef.current)
+        .filter((section) => section.parentElement === mainRef.current)
+        .slice(1);
+
+      sections.forEach((section) => {
+        gsap.fromTo(
+          section,
+          { autoAlpha: 0, y: 28 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.75,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: section,
+              start: 'top 88%',
+              once: true,
+            },
+          }
+        );
+      });
+    }, mainRef);
+
+    return () => context.revert();
+  }, []);
+
   return (
-    <div className="min-h-screen bg-ivory-100 flex flex-col selection:bg-sand-300 selection:text-charcoal-900">
+    <div className="min-h-screen bg-ivory-100 flex flex-col pb-20 md:pb-0 selection:bg-sand-300 selection:text-charcoal-900">
       {/* Sticky Navigation Header */}
       <Navbar
         isDarkMode={isDarkMode}
@@ -33,7 +75,7 @@ function App() {
       />
 
       {/* Main Content Sections */}
-      <main className="flex-grow">
+      <main ref={mainRef} className="flex-grow">
         {/* 1. Hero Section */}
         <Hero />
 
@@ -67,6 +109,9 @@ function App() {
 
       {/* Persistent Floating WhatsApp Action */}
       <WhatsAppButton />
+
+      {/* Persistent Mobile Bottom Navigation */}
+      <MobileBottomNav />
     </div>
   );
 }

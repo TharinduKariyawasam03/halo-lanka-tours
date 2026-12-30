@@ -1,182 +1,173 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useRef } from 'react';
+import { ArrowRight, MessageCircle, Sparkles } from 'lucide-react';
 import {
-  ArrowRight,
-  Compass,
-  MessageCircle,
-  Sparkles,
-} from 'lucide-react';
+  motion,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from 'framer-motion';
+import GlobeStaticFallback from './GlobeStaticFallback';
 
-const slides = [
-  {
-    src: '/images/nine-bridge.webp',
-    alt: 'Nine Arch Bridge in the misty tea highlands of Ella',
-  },
-  {
-    src: '/images/Sigiriya.jpg',
-    alt: 'The ancient rock fortress at Sigiriya',
-  },
-  {
-    src: '/images/Yala.jpg',
-    alt: 'Wildlife landscape at Yala National Park',
-  },
-  {
-    src: '/images/Bentota.jpg',
-    alt: 'Golden beach at Bentota',
-  },
-];
+const SriLankaGlobe = lazy(() => import('./SriLankaGlobe'));
 
 export default function Hero() {
-  const [activeSlide, setActiveSlide] = useState(0);
+  const reduceMotion = useReducedMotion();
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const smoothX = useSpring(pointerX, { stiffness: 70, damping: 22 });
+  const smoothY = useSpring(pointerY, { stiffness: 70, damping: 22 });
+  const globeRef = useRef(null);
+  const isGlobeInView = useInView(globeRef, { margin: '120px' });
+  const hasLoadedGlobe = useInView(globeRef, {
+    margin: '120px',
+    once: true,
+  });
   const whatsappUrl =
     'https://wa.me/94779036129?text=Hello%20HALO%20LANKA%20TOURS%2C%20I%20would%20like%20to%20plan%20my%20Sri%20Lankan%20journey.';
 
-  useEffect(() => {
-    const interval = window.setInterval(() => {
-      setActiveSlide((current) => (current + 1) % slides.length);
-    }, 6500);
+  const handlePointerMove = (event) => {
+    if (reduceMotion || event.pointerType !== 'mouse') return;
 
-    return () => window.clearInterval(interval);
-  }, []);
+    const bounds = event.currentTarget.getBoundingClientRect();
+    pointerX.set(((event.clientX - bounds.left) / bounds.width - 0.5) * 18);
+    pointerY.set(((event.clientY - bounds.top) / bounds.height - 0.5) * 14);
+  };
+
+  const resetPointer = () => {
+    pointerX.set(0);
+    pointerY.set(0);
+  };
 
   const handleExploreClick = (event) => {
     event.preventDefault();
     const target = document.querySelector('#destinations');
     if (target) {
-      const navHeight = 80;
       const elementPosition = target.getBoundingClientRect().top;
       window.scrollTo({
-        top: elementPosition + window.pageYOffset - navHeight,
+        top: elementPosition + window.pageYOffset - 84,
         behavior: 'smooth',
       });
     }
   };
 
-  const visibleCards = [0, 1, 2].map(
-    (offset) => slides[(activeSlide + offset) % slides.length]
-  );
-
   return (
-    <section className="relative bg-ivory-100 px-3 pb-10 pt-24 sm:px-5 sm:pb-14 sm:pt-28 lg:px-8">
-      <div className="mx-auto max-w-[1440px]">
-        <div className="relative min-h-[calc(100svh-7.5rem)] overflow-hidden rounded-[1.75rem] bg-charcoal-900 shadow-elevated sm:min-h-[calc(100svh-8.5rem)] sm:rounded-[2rem]">
-          {slides.map((slide, index) => (
-            <img
-              key={slide.src}
-              src={slide.src}
-              alt={index === activeSlide ? slide.alt : ''}
-              aria-hidden={index !== activeSlide}
-              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-out ${
-                index === activeSlide ? 'opacity-100' : 'opacity-0'
-              }`}
-              loading={index === 0 ? 'eager' : 'lazy'}
-              fetchPriority={index === 0 ? 'high' : 'auto'}
-            />
-          ))}
+    <section
+      className="relative min-h-[calc(100svh-5rem)] overflow-hidden bg-[#07111F] px-4 pb-8 pt-28 text-white sm:px-6 lg:px-8"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetPointer}
+    >
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_76%_48%,rgba(36,123,180,0.2),transparent_38%),radial-gradient(ellipse_at_8%_84%,rgba(212,168,100,0.09),transparent_30%)]" />
+      <motion.div
+        className="pointer-events-none absolute -right-32 top-1/4 h-96 w-96 rounded-full bg-sky-400/10 blur-3xl"
+        style={{ x: smoothX, y: smoothY }}
+        aria-hidden="true"
+      />
 
-          <div className="absolute inset-0 bg-gradient-to-b from-charcoal-900/35 via-charcoal-900/20 to-charcoal-900/80" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_35%,rgba(255,255,255,0.12),transparent_32%)]" />
+      <div className="relative mx-auto grid min-h-[calc(100svh-9rem)] max-w-[1600px] grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-4">
+        <div className="relative z-10 mx-auto w-full max-w-2xl lg:mx-0">
+          <motion.div
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-sky-100 sm:text-sm"
+            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.65, ease: 'easeOut' }}
+          >
+            <Sparkles className="h-4 w-4 text-amber-300" aria-hidden="true" />
+            <span>Your journey starts here</span>
+          </motion.div>
 
-          <div className="relative z-10 flex min-h-[calc(100svh-7.5rem)] flex-col p-5 text-white sm:min-h-[calc(100svh-8.5rem)] sm:p-8 lg:p-10 xl:p-12">
-            <div className="flex items-center justify-between gap-4">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-charcoal-900/20 px-3 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.18em] backdrop-blur-md sm:px-4 sm:text-xs">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Your Journey. Our Guidance.</span>
-              </div>
-              <span className="hidden text-xs font-medium uppercase tracking-[0.24em] text-white/70 sm:block">
-                Discover Sri Lanka
-              </span>
+          <motion.h1
+            className="mt-7 max-w-[12ch] text-[clamp(3.25rem,7vw,6.6rem)] font-semibold leading-[0.95] tracking-[-0.06em]"
+            initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.8, delay: reduceMotion ? 0 : 0.08, ease: 'easeOut' }}
+          >
+            Discover
+            <span className="mt-1 block text-[#E8C486]">Sri Lanka</span>
+          </motion.h1>
+
+          <motion.p
+            className="mt-6 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg"
+            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.7, delay: reduceMotion ? 0 : 0.18, ease: 'easeOut' }}
+          >
+            Ancient wonders, emerald tea country, and sunlit shores. Find your
+            way to the Pearl of the Indian Ocean.
+          </motion.p>
+
+          <motion.div
+            className="mt-8 flex flex-col gap-3 sm:flex-row"
+            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.7, delay: reduceMotion ? 0 : 0.27, ease: 'easeOut' }}
+          >
+            <motion.a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#E8C486] px-6 py-3.5 text-sm font-bold text-[#13212A] shadow-lg shadow-amber-950/20 transition-colors hover:bg-[#F0D39F] focus:outline-none focus:ring-2 focus:ring-[#E8C486] focus:ring-offset-2 focus:ring-offset-[#07111F]"
+              whileHover={reduceMotion ? undefined : { y: -3, scale: 1.02 }}
+              whileTap={reduceMotion ? undefined : { scale: 0.98 }}
+              transition={{ type: 'spring', stiffness: 350, damping: 24 }}
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              Plan Your Trip
+            </motion.a>
+            <motion.a
+              href="#destinations"
+              onClick={handleExploreClick}
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition hover:border-white/40 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/70"
+              whileHover={reduceMotion ? undefined : { y: -3 }}
+              whileTap={reduceMotion ? undefined : { scale: 0.98 }}
+              transition={{ type: 'spring', stiffness: 350, damping: 24 }}
+            >
+              Explore destinations
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </motion.a>
+          </motion.div>
+
+          <motion.div
+            className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/10 pt-5 text-sm"
+            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.65, delay: reduceMotion ? 0 : 0.38, ease: 'easeOut' }}
+          >
+            <div>
+              <p className="font-semibold tracking-wide text-white">7° 52′ N · 80° 46′ E</p>
+              <p className="mt-1 text-xs text-slate-400">Sri Lanka</p>
             </div>
-
-            <div className="mt-8 flex items-start justify-between gap-6 lg:mt-10">
-              <h1 className="text-[clamp(3.25rem,9vw,8.75rem)] font-light leading-[0.82] tracking-[-0.065em] text-white drop-shadow-sm">
-                Sri Lanka
-              </h1>
-              <span
-                aria-hidden="true"
-                className="hidden text-[clamp(5rem,12vw,11rem)] font-light leading-none tracking-[-0.08em] text-white/20 xl:block"
-              >
-                2027
-              </span>
-            </div>
-
-            <div className="mt-auto grid items-end gap-8 pt-14 lg:grid-cols-[minmax(17rem,0.8fr)_minmax(32rem,1.8fr)] lg:gap-12">
-              <div className="max-w-md">
-                <p className="text-lg font-medium leading-snug text-white sm:text-xl">
-                  Discover the Beauty of Sri Lanka
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-white/75 sm:text-base">
-                  Explore breathtaking destinations, unforgettable experiences and
-                  authentic Sri Lankan journeys with HALO LANKA TOURS.
-                </p>
-                <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-charcoal-900 transition-transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-charcoal-900"
-                  >
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                    Plan Your Trip
-                  </a>
-                  <a
-                    href="#destinations"
-                    onClick={handleExploreClick}
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-white/35 bg-charcoal-900/15 px-5 py-3 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/15 focus:outline-none focus:ring-2 focus:ring-white"
-                  >
-                    <Compass className="h-4 w-4" aria-hidden="true" />
-                    Explore Sri Lanka
-                  </a>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
-                {visibleCards.map((card, index) => (
-                  <div
-                    key={`${card.src}-${index}`}
-                    className={`relative overflow-hidden rounded-[1.25rem] border border-white/25 bg-white/10 shadow-2xl backdrop-blur-sm sm:rounded-[1.75rem] ${
-                      index === 0
-                        ? 'h-36 sm:h-48 lg:h-56'
-                        : 'h-28 sm:h-40 lg:h-48'
-                    } ${index === 2 ? 'hidden sm:block' : ''}`}
-                  >
-                    <img
-                      src={card.src}
-                      alt={card.alt}
-                      loading="lazy"
-                      className="h-full w-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/55 via-transparent to-transparent" />
-                    <span className="absolute bottom-3 left-3 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-white/80 sm:bottom-4 sm:left-4 sm:text-xs">
-                      {index === 0 ? 'Featured' : `Explore ${index + 1}`}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-8 flex items-end justify-between border-t border-white/25 pt-5">
-              <div className="flex items-baseline gap-1">
-                <span className="text-3xl font-light sm:text-4xl">
-                  {String(activeSlide + 1).padStart(2, '0')}
-                </span>
-                <span className="text-xs text-white/55">
-                  /{String(slides.length).padStart(2, '0')}
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() =>
-                  setActiveSlide((current) => (current + 1) % slides.length)
-                }
-                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-white/80 transition-colors hover:text-white focus:outline-none focus:ring-2 focus:ring-white"
-                aria-label="Show next Sri Lankan destination"
-              >
-                Next view
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
+            <div className="h-8 w-px bg-white/15" aria-hidden="true" />
+            <p className="max-w-[13rem] text-xs leading-relaxed text-slate-400">
+              A small island with a world of experiences.
+            </p>
+          </motion.div>
         </div>
+
+        <motion.div
+          className="relative mx-auto w-full max-w-[760px]"
+          initial={reduceMotion ? false : { opacity: 0, scale: 0.96, y: 12 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: reduceMotion ? 0 : 1, delay: reduceMotion ? 0 : 0.12, ease: 'easeOut' }}
+        >
+          <div className="pointer-events-none absolute inset-[12%] rounded-full bg-sky-400/10 blur-3xl" />
+          <div
+            ref={globeRef}
+            className="relative h-[min(68vh,620px)] min-h-[340px] w-full sm:min-h-[440px] lg:min-h-[560px]"
+          >
+            {hasLoadedGlobe ? (
+              <Suspense fallback={<GlobeStaticFallback loading />}>
+                <SriLankaGlobe isVisible={isGlobeInView} />
+              </Suspense>
+            ) : (
+              <GlobeStaticFallback loading />
+            )}
+          </div>
+
+          <div className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/10 bg-slate-950/45 px-4 py-2 text-[0.68rem] font-medium tracking-wide text-slate-300 backdrop-blur-md sm:bottom-4 sm:text-xs">
+            Drag to rotate <span className="mx-1.5 text-sky-300">·</span> Scroll to zoom
+          </div>
+        </motion.div>
       </div>
     </section>
   );
